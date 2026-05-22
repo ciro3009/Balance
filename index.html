@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanze Personali</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Schermata Principale (Home) -->
+    <div id="homeScreen" class="screen active">
+        <div class="home-container">
+            <div class="home-header">
+                <h1>💰 Finanze</h1>
+                <p>Gestisci il tuo denaro con facilità</p>
+            </div>
+            
+            <div class="home-cards">
+                <!-- Card Sinistra: Nuove Transazioni -->
+                <div class="card card-left">
+                    <div class="card-header">
+                        <h2>Nuove Transazioni</h2>
+                        <span class="card-icon">➕</span>
+                    </div>
+                    
+                    <div class="card-content">
+                        <p class="card-subtitle">Ultime 3 operazioni</p>
+                        <div class="transazioni-preview" id="transazioniPreview">
+                            <p class="empty-state">Nessuna transazione ancora</p>
+                        </div>
+                    </div>
+                    
+                    <button id="btnAggiungiFromHome" class="card-button">
+                        Aggiungi / Gestisci
+                    </button>
+                </div>
+
+                <!-- Card Destra: Riepilogo Finanziario -->
+                <div class="card card-right">
+                    <div class="card-header">
+                        <h2>Riepilogo Finanziario</h2>
+                        <span class="card-icon">📊</span>
+                    </div>
+                    
+                    <div class="card-content riepilogo-content">
+                        <div class="riepilogo-item totale">
+                            <span class="label">Bilancio Totale</span>
+                            <span class="valore" id="bilancioHome">€ 0.00</span>
+                        </div>
+                        
+                        <div class="riepilogo-item">
+                            <span class="label">Entrate</span>
+                            <span class="valore entrate" id="entrateHome">€ 0.00</span>
+                        </div>
+                        
+                        <div class="riepilogo-item">
+                            <span class="label">Uscite</span>
+                            <span class="valore uscite" id="usciteHome">€ 0.00</span>
+                        </div>
+                    </div>
+                    
+                    <button id="btnVisualizzaFromHome" class="card-button">
+                        Vedi Statistiche
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schermata Aggiungi Transazione -->
+    <div id="addScreen" class="screen">
+        <div class="screen-header">
+            <button id="btnBackFromAdd" class="btn-back">← Indietro</button>
+            <h1>Nuova Transazione</h1>
+            <div style="width: 80px;"></div>
+        </div>
+        
+        <div class="screen-content add-screen-content">
+            <!-- Pannello categorie (separato dalla transazione) -->
+            <section class="categorie-panel" aria-label="Gestione categorie">
+                <div class="categorie-panel-header">
+                    <h2>🏷️ Categorie</h2>
+                    <p>Crea e gestisci le etichette per le tue transazioni</p>
+                </div>
+
+                <div class="categoria-input-group">
+                    <input 
+                        type="text" 
+                        id="nuovaCategoria" 
+                        placeholder="Nuova categoria (es: Svago, Lavoro...)"
+                        maxlength="30"
+                    >
+                    <button type="button" id="btnAggiungiCategoria" class="btn-add-categoria">
+                        ➕ Aggiungi
+                    </button>
+                </div>
+
+                <div id="categorieList" class="categorie-list">
+                    <!-- Categorie caricate dinamicamente -->
+                </div>
+            </section>
+
+            <div class="form-separator">
+                <span>Nuova transazione</span>
+            </div>
+
+            <form id="formTransazione" class="form-transazione">
+                <div class="form-section">
+                    <label>Tipo</label>
+                    <div class="tipo-selector">
+                        <button type="button" class="tipo-btn active" data-tipo="entrata">
+                            ✅ Entrata
+                        </button>
+                        <button type="button" class="tipo-btn" data-tipo="uscita">
+                            ❌ Uscita
+                        </button>
+                    </div>
+                    <input type="hidden" id="tipoTransazione" value="entrata" required>
+                </div>
+
+                <div class="form-section">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" required>
+                        <option value="">Seleziona una categoria</option>
+                    </select>
+                </div>
+
+                <div class="form-section">
+                    <label for="importo">Importo (€)</label>
+                    <input 
+                        type="text" 
+                        id="importo" 
+                        inputmode="decimal"
+                        placeholder="0,00"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <div class="form-section">
+                    <label for="descrizione">Descrizione</label>
+                    <input 
+                        type="text" 
+                        id="descrizione" 
+                        placeholder="Aggiungi una nota (opzionale)"
+                        maxlength="50"
+                    >
+                </div>
+
+                <button type="submit" class="btn-submit">Salva Transazione</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Schermata Visualizza Dati -->
+    <div id="viewScreen" class="screen">
+        <div class="screen-header">
+            <button id="btnBackFromView" class="btn-back">← Indietro</button>
+            <h1>I Tuoi Dati</h1>
+            <button id="btnPulisciCronologia" class="btn-delete">Cancella Tutto</button>
+        </div>
+
+        <div class="screen-content">
+            <!-- Riepilogo -->
+            <div class="riepilogo-section">
+                <div class="riepilogo-card">
+                    <p class="riepilogo-label">Bilancio Totale</p>
+                    <p class="riepilogo-valore" id="bilancioTotale">€ 0.00</p>
+                </div>
+                <div class="riepilogo-card entrate">
+                    <p class="riepilogo-label">Entrate</p>
+                    <p class="riepilogo-valore" id="totaleEntrate">€ 0.00</p>
+                </div>
+                <div class="riepilogo-card uscite">
+                    <p class="riepilogo-label">Uscite</p>
+                    <p class="riepilogo-valore" id="totaleUscite">€ 0.00</p>
+                </div>
+            </div>
+
+            <!-- Grafici per categoria -->
+            <div class="grafici-section">
+                <div class="grafico-card grafico-entrate">
+                    <h2>Entrate per categoria</h2>
+                    <div class="grafico-layout">
+                        <div class="grafico-svg-wrap">
+                            <svg id="graficoEntrate" class="grafico-torta" viewBox="0 0 200 200" role="img" aria-label="Grafico entrate per categoria"></svg>
+                        </div>
+                        <div id="legendaEntrate" class="grafico-legenda"></div>
+                    </div>
+                    <p id="graficoEntrateVuoto" class="grafico-vuoto" hidden>Nessuna entrata registrata</p>
+                </div>
+
+                <div class="grafico-card grafico-uscite">
+                    <h2>Uscite per categoria</h2>
+                    <div class="grafico-layout">
+                        <div class="grafico-svg-wrap">
+                            <svg id="graficoUscite" class="grafico-torta" viewBox="0 0 200 200" role="img" aria-label="Grafico uscite per categoria"></svg>
+                        </div>
+                        <div id="legendaUscite" class="grafico-legenda"></div>
+                    </div>
+                    <p id="graficoUsciteVuoto" class="grafico-vuoto" hidden>Nessuna uscita registrata</p>
+                </div>
+            </div>
+
+            <!-- Cronologia -->
+            <div class="cronologia-section">
+                <h2>Cronologia Transazioni</h2>
+                <div class="cronologia-container" id="cronologia">
+                    <p class="messaggio-vuoto">Nessuna transazione ancora</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

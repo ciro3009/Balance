@@ -1,0 +1,1071 @@
+/* ============================================
+   VARIABILI E RESET
+   ============================================ */
+
+:root {
+    /* Colori Light Mode (Stile Apple) */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f7;
+    --bg-tertiary: #ffffff;
+    
+    /* Colori Apple */
+    --color-blue: #007aff;
+    --color-green: #34c759;
+    --color-red: #ff3b30;
+    --color-gray: #8e8e93;
+    --color-gray-light: #f2f2f7;
+    
+    /* Colori Testo */
+    --text-primary: #000000;
+    --text-secondary: #666666;
+    --text-tertiary: #999999;
+    --border-color: #e5e5ea;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ============================================
+   SISTEMA DI SCHERMATE
+   ============================================ */
+
+.screen {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    animation: fadeIn 0.3s ease;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================
+   SCHERMATA HOME
+   ============================================ */
+
+#homeScreen {
+    justify-content: flex-start;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff 0%, #f5f5f7 100%);
+    overflow-y: auto;
+}
+
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.home-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.home-header h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.home-header p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.home-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* ============================================
+   CARD STYLE (APPLE-LIKE)
+   ============================================ */
+
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 400px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.card-icon {
+    font-size: 1.8rem;
+}
+
+.card-content {
+    flex: 1;
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+}
+
+.card-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    font-weight: 500;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-tertiary);
+    padding: var(--spacing-lg);
+    font-style: italic;
+}
+
+.card-button {
+    padding: var(--spacing-md);
+    margin: var(--spacing-lg);
+    background: var(--color-blue);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-button:hover {
+    background: #0056b3;
+    box-shadow: 0 5px 20px rgba(0, 122, 255, 0.3);
+}
+
+.card-button:active {
+    transform: scale(0.98);
+}
+
+/* ============================================
+   TRANSAZIONI PREVIEW
+   ============================================ */
+
+.transazioni-preview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.transazione-preview-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm);
+    background: var(--bg-secondary);
+    border-left: 4px solid var(--border-color);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    animation: slideIn 0.3s ease;
+}
+
+.transazione-preview-item:hover {
+    background: var(--color-gray-light);
+}
+
+.transazione-preview-item.entrata {
+    border-left-color: var(--color-green);
+}
+
+.transazione-preview-item.uscita {
+    border-left-color: var(--color-red);
+}
+
+.transazione-preview-info {
+    flex: 1;
+}
+
+.transazione-preview-categoria {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.transazione-preview-descrizione {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.transazione-preview-importo {
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-family: 'Menlo', 'Courier New', monospace;
+    text-align: right;
+}
+
+.transazione-preview-importo.entrata {
+    color: var(--color-green);
+}
+
+.transazione-preview-importo.uscita {
+    color: var(--color-red);
+}
+
+/* ============================================
+   RIEPILOGO CONTENT
+   ============================================ */
+
+.riepilogo-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.riepilogo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.riepilogo-item:last-child {
+    border-bottom: none;
+}
+
+.riepilogo-item.totale {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: var(--spacing-md);
+    padding-top: var(--spacing-md);
+}
+
+.riepilogo-item .label {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.riepilogo-item .valore {
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: 'Menlo', 'Courier New', monospace;
+    color: var(--text-primary);
+}
+
+.riepilogo-item.totale .valore {
+    font-size: 2rem;
+    color: var(--color-blue);
+}
+
+.riepilogo-item .valore.entrate {
+    color: var(--color-green);
+}
+
+.riepilogo-item .valore.uscite {
+    color: var(--color-red);
+}
+
+/* ============================================
+   HEADER SCHERMATE
+   ============================================ */
+
+.screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg);
+    background: white;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.screen-header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    flex: 1;
+    text-align: center;
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: var(--color-blue);
+    cursor: pointer;
+    font-weight: 600;
+    padding: var(--spacing-sm);
+    transition: all 0.2s ease;
+    border-radius: var(--radius-md);
+}
+
+.btn-back:hover {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    font-size: 0.9rem;
+    color: var(--color-red);
+    cursor: pointer;
+    font-weight: 600;
+    padding: var(--spacing-sm) var(--spacing-md);
+    transition: all 0.2s ease;
+    border-radius: var(--radius-md);
+}
+
+.btn-delete:hover {
+    background: rgba(255, 59, 48, 0.1);
+    color: var(--color-red);
+}
+
+/* ============================================
+   CONTENUTO SCHERMATE
+   ============================================ */
+
+.screen-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: var(--spacing-lg);
+    background: var(--bg-primary);
+}
+
+/* ============================================
+   FORM TRANSAZIONE
+   ============================================ */
+
+.add-screen-content {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* Pannello categorie (in alto, separato) */
+.categorie-panel {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    margin-bottom: var(--spacing-md);
+}
+
+.categorie-panel-header {
+    margin-bottom: var(--spacing-md);
+}
+
+.categorie-panel-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.categorie-panel-header p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.form-separator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.form-separator::before,
+.form-separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.form-transazione {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--border-color);
+}
+
+.form-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-section label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* ============================================
+   TIPO SELECTOR
+   ============================================ */
+
+.tipo-selector {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.tipo-btn {
+    flex: 1;
+    padding: var(--spacing-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: white;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tipo-btn.active {
+    border-color: var(--color-blue);
+    color: var(--color-blue);
+    background: rgba(0, 122, 255, 0.05);
+}
+
+.tipo-btn:hover:not(.active) {
+    border-color: var(--text-secondary);
+}
+
+/* ============================================
+   FORM INPUTS
+   ============================================ */
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: var(--spacing-md);
+    background: white;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--color-blue);
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+input[type="text"]::placeholder {
+    color: var(--text-tertiary);
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.3em;
+    padding-right: 2.5rem;
+}
+
+.input-group {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.input-group input {
+    flex: 1;
+}
+
+.btn-add-cat {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: white;
+    color: var(--color-blue);
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-add-cat:hover {
+    border-color: var(--color-blue);
+    background: rgba(0, 122, 255, 0.05);
+}
+
+.categoria-input-group {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.categoria-input-group input {
+    flex: 1;
+}
+
+.btn-add-categoria {
+    padding: var(--spacing-md);
+    background: var(--color-blue);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-add-categoria:hover {
+    background: #0056b3;
+    box-shadow: 0 3px 12px rgba(0, 122, 255, 0.3);
+}
+
+.categorie-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.categoria-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    animation: slideIn 0.3s ease;
+    transition: all 0.2s ease;
+}
+
+.categoria-badge:hover {
+    background: var(--bg-secondary);
+    border-color: var(--color-blue);
+}
+
+.categoria-badge .btn-remove {
+    background: none;
+    border: none;
+    color: var(--color-red);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    margin-left: var(--spacing-xs);
+    transition: all 0.2s ease;
+}
+
+.categoria-badge .btn-remove:hover {
+    transform: scale(1.3);
+    color: #cc0000;
+}
+
+/* ============================================
+   PULSANTI PRINCIPALE
+   ============================================ */
+
+.btn-submit {
+    width: 100%;
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    background: var(--color-blue);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: #0056b3;
+    box-shadow: 0 5px 20px rgba(0, 122, 255, 0.3);
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* ============================================
+   RIEPILOGO SECTION
+   ============================================ */
+
+.riepilogo-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.riepilogo-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.riepilogo-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.riepilogo-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.riepilogo-valore {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: 'Menlo', 'Courier New', monospace;
+}
+
+.riepilogo-card.entrate .riepilogo-valore {
+    color: var(--color-green);
+}
+
+.riepilogo-card.uscite .riepilogo-valore {
+    color: var(--color-red);
+}
+
+/* ============================================
+   GRAFICI PER CATEGORIA
+   ============================================ */
+
+.grafici-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.grafico-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+}
+
+.grafico-card h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.grafico-entrate h2 {
+    color: var(--color-green);
+}
+
+.grafico-uscite h2 {
+    color: var(--color-red);
+}
+
+.grafico-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.grafico-svg-wrap {
+    flex: 0 0 180px;
+    width: 180px;
+    height: 180px;
+}
+
+.grafico-torta {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.grafico-totale-label {
+    font-size: 11px;
+    fill: var(--text-secondary);
+    font-family: inherit;
+}
+
+.grafico-totale-valore {
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--text-primary);
+    font-family: 'Menlo', 'Courier New', monospace;
+}
+
+.grafico-legenda {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.legenda-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+}
+
+.legenda-colore {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.legenda-testo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.legenda-testo strong {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.grafico-vuoto {
+    text-align: center;
+    color: var(--text-tertiary);
+    font-style: italic;
+    padding: var(--spacing-lg);
+}
+
+/* ============================================
+   CRONOLOGIA SECTION
+   ============================================ */
+
+.cronologia-section {
+    margin-top: var(--spacing-lg);
+}
+
+.cronologia-section h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.cronologia-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.cronologia-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.cronologia-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.cronologia-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.cronologia-container::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+}
+
+.messaggio-vuoto {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: var(--spacing-xl);
+    font-style: italic;
+}
+
+.transazione-item {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease;
+}
+
+.transazione-item:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-color: var(--color-blue);
+}
+
+.transazione-item.entrata {
+    border-left: 4px solid var(--color-green);
+}
+
+.transazione-item.uscita {
+    border-left: 4px solid var(--color-red);
+}
+
+.transazione-info {
+    flex: 1;
+}
+
+.transazione-categoria {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    font-size: 0.95rem;
+}
+
+.transazione-descrizione {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.transazione-importo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Menlo', 'Courier New', monospace;
+    min-width: 100px;
+    text-align: right;
+    margin: 0 var(--spacing-md);
+}
+
+.transazione-importo.entrata {
+    color: var(--color-green);
+}
+
+.transazione-importo.uscita {
+    color: var(--color-red);
+}
+
+.btn-elimina-transazione {
+    background: none;
+    border: none;
+    color: var(--color-red);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: var(--spacing-xs);
+    transition: transform 0.2s ease;
+    border-radius: var(--radius-sm);
+}
+
+.btn-elimina-transazione:hover {
+    transform: scale(1.2);
+    background: rgba(255, 59, 48, 0.1);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .home-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .screen-header {
+        padding: var(--spacing-md);
+        gap: var(--spacing-md);
+    }
+
+    .screen-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .screen-content {
+        padding: var(--spacing-md);
+    }
+
+    .riepilogo-section,
+    .grafici-section {
+        grid-template-columns: 1fr;
+    }
+
+    .grafico-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .grafico-svg-wrap {
+        margin: 0 auto;
+    }
+
+    .transazione-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .transazione-importo {
+        text-align: left;
+        margin: var(--spacing-sm) 0 0 0;
+    }
+
+    .card {
+        min-height: 350px;
+    }
+
+    .card-button {
+        margin: var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .home-header h1 {
+        font-size: 2.5rem;
+    }
+
+    .home-header p {
+        font-size: 1rem;
+    }
+
+    .home-container {
+        gap: var(--spacing-md);
+    }
+
+    .screen-header {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .btn-delete {
+        font-size: 0.8rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .riepilogo-valore {
+        font-size: 1.5rem;
+    }
+
+    .form-section label {
+        font-size: 0.85rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+        padding: var(--spacing-sm);
+    }
+
+    .card-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .card-icon {
+        font-size: 1.4rem;
+    }
+
+    .categoria-input-group {
+        flex-direction: column;
+    }
+
+    .btn-add-categoria {
+        width: 100%;
+    }
+}
